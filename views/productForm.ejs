@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Form</title>
+  </head>
+  <body>
+    <form>
+      <fieldset>
+        <legend>Product Details</legend>
+        <table>
+          <tr>
+            <td><label>ProductName</label></td>
+            <td><input type="text" name="prodName" /></td>
+          </tr>
+          <tr>
+            <td><label>Product Description</label></td>
+            <td><textarea rows="3" id="prodDesc"></textarea></td>
+          </tr>
+          <tr>
+            <td><label>Brand Name</label></td>
+            <td><select name="bname" id="bname"></select></td>
+
+            <td><label>Category</label></td>
+            <td><select name="category" id="category"></select></td>
+          </tr>
+          <tr>
+            <td><label>Sub-Category</label></td>
+            <td><select name="scategory" id="scategory"></select></td>
+
+            <td><label>Status</label></td>
+            <td><select name="status" id="status"></select></td>
+          </tr>
+        </table>
+      </fieldset>
+      <fieldset>
+        <legend>Product Pricing</legend>
+        <table id="container">
+          <button type="button" onclick="addrow()">Add</button>
+          <thead>
+            <th>SKU</th>
+            <th>Size</th>
+            <th>Color</th>
+            <th>Price</th>
+            <th>Discount</th>
+            <th>Stock</th>
+            <th>Action</th>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" id="sku" name="sku" /></td>
+              <td><select id="size" name="size"></select></td>
+              <td><select id="color" name="color"></select></td>
+              <td><input type="number" id="price" name="price" /></td>
+              <td><input type="number" id="discount" name="discount" /></td>
+              <td><input type="number" name="stock" /></td>
+              <td><button type="button" onclick="removerow(this)">Remove</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </fieldset>
+    </form>
+    <script src="product.js"></script>
+  </body>
+</html>
