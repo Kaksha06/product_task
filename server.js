@@ -11,7 +11,6 @@ app.use(express.urlencoded({extended:true}));
 
 app.use("/",productRoutes);
 
-
 app.listen(3000,()=>{
     console.log("express server running at http://localhost:3000/");
 })

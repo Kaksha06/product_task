@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> View Product Form</title>
+</head>
+
+<body>
+    <form action="/view" method="post">
+        <fieldset>
+            <legend>Product Details</legend>
+            <table>
+                <tr>
+                    <td><label>ProductName</label></td>
+                    <td><input type="text" name="prodName" value="<%= productDetail.product_name %>" disabled /></ td>
+                </tr>
+                <tr>
+                    <td><label>Product Description</label></td>
+                    <td><textarea rows="3" name="prodDesc"><%= productDetail.product_description %></textarea></td>
+                </tr>
+                <tr>
+                    <td><label>Brand Name</label></td>
+                    <td><select name="bname" id="bname">
+                            <option selected>
+                                <%= productDetail.brand_name %>
+                            </option>
+                        </select>
+                    </td>
+
+                    <td><label>Category</label></td>
+                    <td><select name="category" id="category">
+                            <option selected>
+                                <%= productDetail.category %>
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Sub-Category</label></td>
+                    <td><select name="scategory" id="scategory">
+                            <option selected>
+                                <%= productDetail.subcategory %>
+                            </option>
+                        </select></td>
+
+                    <td><label>Status</label></td>
+                    <td><select name="status" id="status">
+                            <option selected>
+                                <%= productDetail.status %>
+                            </option>
+                        </select></td>
+                </tr>
+            </table>
+        </fieldset>
+        <fieldset>
+            <legend>Product Pricing</legend>
+            <table id="container">
+                <thead>
+                    <th>SKU</th>
+                    <th>Size</th>
+                    <th>Color</th>
+                    <th>Price</th>
+                    <th>Discount</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </thead>
+                <tbody>
+                    <% productPrice.forEach((p)=>{%>
+                        <tr>
+                            <td><input type="text" value="<%= p.sku %>" disabled /></td>
+                            <td>
+                                <select class="size" name="size[]">
+                                    <option selected>
+                                        <%= p.size %>
+                                    </option>
+                                </select>
+                            </td>
+
+                            <td>
+                                <select class="color" name="color[]">
+                                    <option selected>
+                                        <%= p.color %>
+                                    </option>
+                                </select>
+                            </td>
+
+                            <td>
+                                <input type="number" name="price[]" value="<%= p.price %>" disabled/>
+                            </td>
+
+                            <td>
+                                <input type="number" name="discount[]" value="<%= p.discount %>" disabled/>%
+                            </td>
+
+                            <td>
+                                <input type="number" name="stock[]" value="<%= p.stock %>"disabled />
+                            </td>
+                        </tr>
+                        <%})%>
+                </tbody>
+            </table>
+        </fieldset>
+        <input type="submit" value="submit">
+    </form>
+    <script src="product.js"></script>
+</body>
+
+</html>

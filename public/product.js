@@ -1,4 +1,3 @@
-console.log("hiii");
 
 const bname = document.getElementById("bname");
 const category = document.getElementById("category");
@@ -34,25 +33,26 @@ s_name.forEach((s) => {
   status.appendChild(option);
 });
 
-function dynamicvalues1() {
-  const size = document.getElementById("size");
-  const sizes = ["XS", "S", "M", "L", "XL"];
-  sizes.forEach((sz) => {
-    const option = document.createElement("option");
-    option.innerHTML = sz;
-    size.appendChild(option);
-  });
-}
+const sizes = ["XS", "S", "M", "L", "XL"];
+const colors = ["red", "yellow", "green", "white", "black"];
 
-function dynamicvalues2() {
-  const color = document.getElementById("color");
-  const colors = ["red", "yellow", "green", "white", "black"];
-  colors.forEach((cs) => {
-    const option = document.createElement("option");
-    option.innerHTML = cs;
-    color.appendChild(option);
-  });
-}
+// Select first row dropdowns
+const firstSize = document.querySelector(".size");
+const firstColor = document.querySelector(".color");
+
+// Fill size
+sizes.forEach((sz) => {
+  const option = document.createElement("option");
+  option.innerHTML = sz;
+  firstSize.appendChild(option);
+});
+
+// Fill color
+colors.forEach((cs) => {
+  const option = document.createElement("option");
+  option.innerHTML = cs;
+  firstColor.appendChild(option);
+});
 
 function addrow() {
   const table = document
@@ -60,10 +60,54 @@ function addrow() {
     .getElementsByTagName("tbody")[0];
   const newrow = table.insertRow(-1);
   newrow.innerHTML = `<td><input type="text" id="sku" name="sku" /></td>
-              <td><select id="size" name="size"></select></td>
-              <td><select id="color" name="color"></select></td>
+              <td><select class="size" name="size"></select></td>
+              <td><select class="color" name="color"></select></td>
               <td><input type="number" id="price" name="price" /></td>
               <td><input type="number" id="discount" name="discount" /></td>
               <td><input type="number" name="stock" /></td>
               <td><button type="button" onclick="removerow(this)">Remove</button></td>`;
+
+
+  const sizeSelect = newrow.querySelector(".size");
+  const colorSelect = newrow.querySelector(".color");
+
+  // Add options dynamically
+  const sizes = ["XS", "S", "M", "L", "XL"];
+  sizes.forEach((sz) => {
+    const option = document.createElement("option");
+    option.textContent = sz;
+    sizeSelect.appendChild(option);
+  });
+
+  const colors = ["red", "yellow", "green", "white", "black"];
+  colors.forEach((cs) => {
+    const option = document.createElement("option");
+    option.textContent = cs;
+    colorSelect.appendChild(option);
+  });
+}
+
+// function removerow(btn){
+//   console.log(btn);
+  
+//   const row = btn.closest("tr");
+  
+//   const tbody = btn.closest("tbody");
+
+//   if(tbody.rows.length===1){
+//     alert("one row needed");
+//     return;
+//   }
+//   row.remove();
+// }
+function removerow(btn){
+  const row = btn.closest("tr");
+  const tbody = btn.closest("tbody");
+
+  if (tbody.rows.length === 1) {
+    alert("one row needed");
+    return;
+  }
+
+  row.remove();
 }
